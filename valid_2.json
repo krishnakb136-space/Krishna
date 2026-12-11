@@ -1,0 +1,4 @@
+{"notes":[
+{"id":"N1","text":"Issue: App shows a blank screen on startup. Resolution: Clear the app cache from Settings and restart the app."},
+{"id":"N2","text":"Issue: Customer wants to change their plan. Resolution: Go to Account, select Plan, and pick a new plan; the change applies at the next billing cycle."}
+]}

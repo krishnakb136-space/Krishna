@@ -1,0 +1,4 @@
+pydantic>=2.0
+pytest>=7.0
+# Optional web form (python -m streamlit run app.py):
+# streamlit>=1.30

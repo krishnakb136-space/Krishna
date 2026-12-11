@@ -1,0 +1,5 @@
+{"notes":[
+{"id":"N1","text":"Issue: Customer cannot log in after changing email. Resolution: Ask the customer to use the Forgot Password link on the sign-in page and verify the new email address."},
+{"id":"N2","text":"Issue: How do I download my invoice? Resolution: Open Billing, choose the invoice, and click Download PDF."},
+{"id":"N3","text":"Issue: Customer cannot log in after changing email address. Resolution: Use the Forgot Password link on the sign-in page and verify the new email address."}
+]}
