@@ -5,7 +5,7 @@
 Assessment GAI-058, Generative AI. A standalone prototype for a simulated client (no real company integration)
 that converts approved support notes into **deduplicated, validated question-answer pairs**.
 
-**Demo video:** _add your link here_
+**Demo video:** (https://krishna-5z9h8is2m33wkspnpdxamw.streamlit.app/)
 
 ## What it does
 
