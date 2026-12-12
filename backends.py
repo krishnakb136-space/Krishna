@@ -36,6 +36,8 @@ _FIX = re.compile(r"(?:resolution|fix|solution|answer)\s*:\s*(.+)$", re.I | re.S
 
 def _question_from(issue: str) -> str:
     issue = issue.strip().rstrip(".?! ")
+    if not re.search(r"[A-Za-z0-9]", issue):
+        return ""                      # placeholder like "..." has no real question in it
     first = issue.split()[0].lower() if issue else ""
     if first in {"how", "what", "why", "can", "where", "when", "which", "is", "does", "do"}:
         return issue + "?"
@@ -57,6 +59,8 @@ class MockBackend:
             if not issue:
                 continue
             q = _question_from(issue.group(1))
+            if not q:
+                continue
             if fix:
                 faqs.append({"question": q, "answer": fix.group(1).strip(), "source_note_ids": [note_id],
                              "confidence": 0.9, "uncertainty": None})
