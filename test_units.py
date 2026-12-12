@@ -144,3 +144,10 @@ def test_cli_exit_codes_and_formats(tmp_path, capsys):
     jl = tmp_path / "faq.jsonl"
     cli.main(["-i", base + "valid_2.json", "-f", "jsonl", "-o", str(jl)])
     assert all(json.loads(line)["question"] for line in jl.read_text().splitlines())
+
+
+def test_placeholder_note_does_not_crash_the_backend():
+    raw = '{"notes": [{"id": "N1", "text": "Issue: ... Resolution: ..."}]}'
+    r = run(raw)
+    assert r.status == "error" and "No valid FAQ" in r.errors[0]
+    assert not r.fallback_used and not any("attempt" in w for w in r.warnings)
