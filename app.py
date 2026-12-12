@@ -34,7 +34,7 @@ if st.button("Build FAQ", type="primary"):
         st.warning(line)
     if result.faqs:
         st.subheader("FAQ dataset")
-        st.dataframe([f.model_dump() for f in result.faqs], use_container_width=True)
+        st.dataframe([f.model_dump() for f in result.faqs])
         c1, c2 = st.columns(2)
         c1.download_button("Download JSONL", to_jsonl(result), "faq.jsonl")
         c2.download_button("Download CSV", to_csv(result), "faq.csv")
