@@ -17,9 +17,14 @@ st.set_page_config(page_title="FAQ Dataset Builder", page_icon="❓", layout="wi
 st.title("FAQ Dataset Builder")
 st.caption("Approved support notes in, deduplicated and validated Q&A pairs out.")
 
+VERSIONS = available_versions()
+if not VERSIONS:
+    st.error("No prompt files found. Upload the 'prompts' folder (faq_prompt_v1.txt, faq_prompt_v2.txt) to the repository next to app.py.")
+    st.stop()
+
 with st.sidebar:
     backend = st.selectbox("Model backend", BACKEND_NAMES, help="mock runs offline; ollama and gemini need setup (see README)")
-    version = st.selectbox("Prompt version", available_versions(), index=len(available_versions()) - 1)
+    version = st.selectbox("Prompt version", VERSIONS, index=len(VERSIONS) - 1)
     choice = st.selectbox("Load a sample", ["(none)"] + sorted(p.stem for p in SAMPLES.glob("*.json")))
 
 default = (SAMPLES / f"{choice}.json").read_text() if choice != "(none)" else '{"notes": [{"id": "N1", "text": "Issue: ... Resolution: ..."}]}'
