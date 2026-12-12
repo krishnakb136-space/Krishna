@@ -27,7 +27,7 @@ with st.sidebar:
     version = st.selectbox("Prompt version", VERSIONS, index=len(VERSIONS) - 1)
     choice = st.selectbox("Load a sample", ["(none)"] + sorted(p.stem for p in SAMPLES.glob("*.json")))
 
-default = (SAMPLES / f"{choice}.json").read_text() if choice != "(none)" else '{"notes": [{"id": "N1", "text": "Issue: ... Resolution: ..."}]}'
+default = (SAMPLES / f"{choice}.json").read_text() if choice != "(none)" else '{"notes": [{"id": "N1", "text": "Issue: How do I reset my password? Resolution: Use the Forgot Password link on the sign-in page."}]}'
 raw = st.text_area("Support notes (JSON)", value=default, height=260)
 
 if st.button("Build FAQ", type="primary"):
